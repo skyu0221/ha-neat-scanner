@@ -6,12 +6,16 @@
   ],
   "config_flow": true,
   "dependencies": [
-    "network"
+    "network",
+    "http",
+    "websocket_api",
+    "frontend",
+    "panel_custom"
   ],
   "documentation": "https://github.com/skyu0221/ha-neat-scanner",
   "integration_type": "device",
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/skyu0221/ha-neat-scanner/issues",
   "requirements": [],
-  "version": "0.10.4"
+  "version": "0.11.0"
 }

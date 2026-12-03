@@ -14,7 +14,9 @@ from .const import (
     COLOR_OPTIONS, DOMAIN, DPI_MAX, DPI_MIN, FORMAT_OPTIONS, SERVICE_CALIBRATE, SERVICE_EXPORT_CALIBRATION,
     SERVICE_IMPORT_CALIBRATION, SERVICE_SCAN, STORAGE_VERSION,
 )
+from .const import CONF_SHOW_PANEL, DEFAULT_SHOW_PANEL
 from .coordinator import NeatScannerCoordinator
+from .gallery import async_hide_panel, async_setup_gallery, async_show_panel
 
 PLATFORMS = ["binary_sensor", "sensor", "select", "number", "button", "event", "switch"]
 
@@ -40,6 +42,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     entry.async_on_unload(entry.add_update_listener(_reload))
     coordinator.start_monitor()
+    await async_setup_gallery(hass)
+    if {**entry.data, **entry.options}.get(CONF_SHOW_PANEL, DEFAULT_SHOW_PANEL):
+        await async_show_panel(hass)
 
     async def _on_stop(_event: Event) -> None:
         # HA shutdown does not unload entries; close the USB/IP session cleanly so the scanner
@@ -116,6 +121,11 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     if ok:
         await hass.data[DOMAIN][entry.entry_id].stop_monitor()
         hass.data[DOMAIN].pop(entry.entry_id)
+        if not any(
+            {**e.data, **e.options}.get(CONF_SHOW_PANEL, DEFAULT_SHOW_PANEL)
+            for e in hass.config_entries.async_entries(DOMAIN) if e.entry_id != entry.entry_id
+        ):
+            async_hide_panel(hass)
         if not hass.data[DOMAIN]:
             hass.services.async_remove(DOMAIN, SERVICE_SCAN)
             hass.services.async_remove(DOMAIN, SERVICE_CALIBRATE)

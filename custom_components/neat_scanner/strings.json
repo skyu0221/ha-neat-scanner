@@ -73,7 +73,8 @@
           "duplex": "Scan both sides (up to 300 dpi)",
           "deskew": "Straighten skewed pages",
           "auto_rotate": "Turn upside-down pages around (experimental)",
-          "split_sheets": "Split a stack into one page per sheet (turn off to keep it as a single page)"
+          "split_sheets": "Split a stack into one page per sheet (turn off to keep it as a single page)",
+          "show_panel": "Show a Scans panel in the sidebar (browse the saved scans by batch)"
         }
       }
     },

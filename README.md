@@ -28,6 +28,7 @@ standard `usbipd` server.
 - Scan button plus **DPI** (any value from 75 to 600) and **color mode** (color/grayscale/black and white) selectors
 - `neat_scanner.scan` service with `dpi`, `color`, `format` (png/jpeg/pdf) and `save_dir`
 - Configurable save directory, default settings and polling interval (integration options)
+- **Scans** sidebar panel: browse the saved scans grouped by scan
 - `neat_scanner_scan_complete` event with the saved file paths
 - No root, no `vhci_hcd` and no privileged container: the integration contains its own USB/IP
   client and talks to the server on TCP 3240 directly
@@ -43,6 +44,16 @@ standard `usbipd` server.
 Plug the scanner into the Android phone, start the USBAnywhere Android server and share the
 device. The integration finds it by USB ID automatically. Only one client can use the scanner
 at a time, so don't keep it attached from another computer.
+
+## Browse the saved scans
+
+The integration adds a **Scans** entry to the sidebar (admins only) that shows the files of the
+save directory grouped by scan: one section per scan with its date and time, a thumbnail for every
+page, click for the full size (arrow keys or the buttons go to the next page) and **Open original**
+for the file itself. It reads the names that the integration writes (`scan_<date>_<time>_p<n>.png`
+or `.jpg`, and `.pdf` for a multipage PDF); other files in the directory are ignored. Turn it off with
+the option *Show a Scans panel in the sidebar*. Thumbnails are made on the fly and the files are only
+served to logged in admins through short-lived signed links.
 
 ## When the phone gets a new address
 
